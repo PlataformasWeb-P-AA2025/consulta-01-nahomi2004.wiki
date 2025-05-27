@@ -65,7 +65,10 @@ LISTO! Has instalado correctamente MongoDB, o eso espero.
 
 #### 2. ZIP
 Esta instalación es mas facil, solo debes dirigirte a la carpeta donde hayas descargado el archivo hacer click derecho sobre él. Y escoges **Extract All** o **Extraer todo** y eliges la ruta mas cómoda para ti. Se recomienda `C:\MongoDB`
-De forma **opcional** puede crear un arhivo de configuración para especificar opciones para MongoDB. Para hacerlo, cree un archivo llamado `MongoD.cfg` en el directorio `\bin\` dentro del directorio donde extrajo los archivos MongoDB (`<Directorio de instalación>\bin\mongod.cfg`). Para obtener más información sobre la creación de un archivo de configuración, consulte el [Archivo de Configuración](https://www.mongodb.com/docs/v7.0/reference/configuration-options/#std-label-conf-file). En este archivo puedes configurar donde se van a guardar los datos de forma predeterminada. Por defecto se usa la siguiente ruta `C:\Data\db`, pero si desea cambiarlo puede espeficiarlo en el archivo de configuración.
+
+De forma **opcional** puede crear un arhivo de configuración para especificar opciones para MongoDB. Para hacerlo, cree un archivo llamado `MongoD.cfg` en el directorio `\bin\` dentro del directorio donde extrajo los archivos MongoDB (`<Directorio de instalación>\bin\mongod.cfg`). Para obtener más información sobre la creación de un archivo de configuración, consulte el [Archivo de Configuración](https://www.mongodb.com/docs/v7.0/reference/configuration-options/#std-label-conf-file). 
+
+En este archivo puedes configurar donde se van a guardar los datos de forma predeterminada. Por defecto se usa la siguiente ruta `C:\Data\db`, pero si desea cambiarlo puede espeficiarlo en el archivo de configuración.
 
 ### Paso 4: Crear tu primera BD
 
