@@ -79,7 +79,7 @@ msiexec.exe /qb /i mongodb-windows-x86_64-7.0-signed.msi ^
 1. Haz clic derecho sobre el archivo `.zip` y elige **Extract All**.
 2. Extrae en una carpeta como: `C:\MongoDB`
 
-<img src="https://github.com/PlataformasWeb-P-AA2025/consulta-01-nahomi2004/blob/main/imagenes/ExtracMongoDB.png?raw=true" alt="Extraer MongoDB" width="800">
+<img src="https://github.com/PlataformasWeb-P-AA2025/consulta-01-nahomi2004/blob/main/imagenes/ExtracMongoDB.png?raw=true" alt="Extraer MongoDB" width="500">
 
 3. (Opcional) Crea un archivo `mongod.cfg` en `C:\MongoDB\bin\` si deseas configurar rutas personalizadas.  
    Referencia oficial: [Opciones de configuración](https://www.mongodb.com/docs/v7.0/reference/configuration-options/#std-label-conf-file)
@@ -87,6 +87,12 @@ msiexec.exe /qb /i mongodb-windows-x86_64-7.0-signed.msi ^
 ---
 
 ## 🗃️ Paso 4: Crear carpeta para base de datos
+
+> Debes tener en cuenta que debes abrir tu cmd como administrador
+> Presionas la tecla Windows y buscas cmd y entre las opciones que se despliegan debe salir algo como **Run as Administrator** o **Ejecutar como Administrador**
+En caso de que no te salga esto, puedes dar click derecho sobre la aplicacion y elegir la opcion de **Ejecutar como Administrador**
+
+<img src="https://github.com/PlataformasWeb-P-AA2025/consulta-01-nahomi2004/blob/main/imagenes/EjecutarCMDAdmin.png?raw=true" alt="Ejecutar CMD como Administrador" width="500">
 
 Desde la terminal:
 
@@ -96,7 +102,7 @@ md C:\data\db
 
 > Esa es la ruta por defecto donde MongoDB guardará los datos. Puedes cambiarla con `--dbpath`.
 
-<img src="https://github.com/PlataformasWeb-P-AA2025/consulta-01-nahomi2004/blob/main/imagenes/CrearDirectorioData.png?raw=true" alt="Crear el directorio Data" width="600">
+<img src="https://github.com/PlataformasWeb-P-AA2025/consulta-01-nahomi2004/blob/main/imagenes/CrearDirectorioData.png?raw=true" alt="Crear el directorio Data" width="400">
 
 ---
 
@@ -125,7 +131,7 @@ Unable to create/open the lock file...
 2. Ve a `C:\data\db` y borra el archivo `mongod.lock`
 3. Reinicia `mongod.exe`
 
-<img src="https://github.com/PlataformasWeb-P-AA2025/consulta-01-nahomi2004/blob/main/imagenes/mongoLock.png?raw=true" alt="MongoLock" width="400">
+<img src="https://github.com/PlataformasWeb-P-AA2025/consulta-01-nahomi2004/blob/main/imagenes/mongoLock.png?raw=true" alt="MongoLock" width="600">
 
 ---
 
@@ -198,3 +204,7 @@ Si hiciste todo bien, deberías tener:
 - Una shell funcionando (`mongosh`)
 - Herramientas disponibles (`mongoimport`, `mongostat`, etc.)
 - Opcional: MongoDB Compass instalado
+
+<img src="https://github.com/PlataformasWeb-P-AA2025/consulta-01-nahomi2004/blob/main/imagenes/CarpetasMongoDBShellTools.png?raw=true" alt="Carpetas extraidas finales" width="1000">
+
+<img src="https://github.com/PlataformasWeb-P-AA2025/consulta-01-nahomi2004/blob/main/imagenes/MongoFunciona.png?raw=true" alt="Mongo Iniciado correctamente" width="800">
