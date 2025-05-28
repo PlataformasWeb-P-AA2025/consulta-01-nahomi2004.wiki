@@ -209,7 +209,7 @@ Si hiciste todo bien, deberías tener:
 
 <img src="https://github.com/PlataformasWeb-P-AA2025/consulta-01-nahomi2004/blob/main/imagenes/MongoFunciona.png?raw=true" alt="Mongo Iniciado correctamente" width="800">
 
-Bibliografía:
+# Bibliografía:
 Team, M. D. (s. f.). Install MongoDB Community Edition on Windows. Database Manual v7.0 - MongoDB Docs. 
       https://www.mongodb.com/docs/v7.0/tutorial/install-mongodb-on-windows/
 Team, M. D. (s. f.-b). Install mongosh. Mongosh - MongoDB Docs. https://www.mongodb.com/docs/mongodb-shell/install/
