@@ -1,83 +1,185 @@
-> Aclarar que el proceso de instalacion la hare en el sistema operativo de Windows.
 
-# Proceso de instalación en Windows
+# 🛠️ Proceso de instalación en Windows  
 ## MongoDB Community Edition
 
-> A tener en cuenta: 
-> MongoDB Atlas es una opción de servicio MongoDB alojada en la nube que no requiere gastos generales de instalación y ofrece un nivel gratuito para comenzar.
-> El shell MongoDB (Mongosh) no está instalado con el servidor MongoDB. Debe seguir las instrucciones de instalación de Mongosh para descargar e instalar Mongosh por separado.
+> ### 🔎 A tener en cuenta:  
+> MongoDB Atlas es una opción de servicio MongoDB alojada en la nube que no requiere instalación local y ofrece un nivel gratuito para comenzar.  
+> Desde la versión 6.0 de MongoDB en adelante:  
+> - El **shell `mongo.exe` ya no está incluido**.  
+> - Se usa ahora el nuevo shell oficial llamado **`mongosh`** (Mongo Shell), que se instala por separado.  
+> - Las herramientas como `mongoimport`, `mongodump`, `mongostat`, etc., tampoco se incluyen por defecto.  
 
-### Paso 1: Ingresar página Web
-Primero debemos ir a la página oficial de MongoDB, en la parte superior hacemos click en **Productos** o **Products** y elegimos **Community Edition** o **Edición comunitaria**.
+---
 
-> Link hacia [MongoDB Community Edition](https://www.mongodb.com/es/products/self-managed/community-edition)
+## 🧭 Paso 1: Ingresar a la página oficial
 
-### Paso 3: Descarga del archivo
+Debemos ir a la página oficial de MongoDB. En la parte superior, hacemos clic en **Productos** o **Products** y elegimos **Community Edition**.
 
-Una vez se haya dirigido a MongoDB Community Edition, debe dar click en el botón de Descargar que le sale en la pantalla.
-Luego debe dirigirse a la parte inferior de la pagina y podra visualizar la versión a istalar, el sistema operativo en que va a instalar y la extencion del archivo a descargar.
-Usted dependiendo de sus necesidades puede escoger la version a instalar. En Windows es recomendable instalar la última versión estable, o la versión 7.0 o superior.
-El tipo de archivo depende de la necesidad y a lo que este adaptado. Existen dos tipos de extención de archivos que puede descargar:
-1. MSI
-2. ZIP
+🔗 [MongoDB Community Edition](https://www.mongodb.com/es/products/self-managed/community-edition)
 
-### Paso 4: Ejecución del archivo descargado
-#### 1. MSI
-Desde el cmd o terminal, vaya al directorio que contiene el archivo de instalación .msi y ejecute:
+---
 
-```
+## 📥 Paso 2: Descargar MongoDB
+
+Una vez en la página de Community Edition, elegimos:
+- El sistema operativo: **Windows**
+- La versión recomendada: **7.0 o superior**
+- El tipo de paquete:  
+  - **MSI**: Instalador automático con asistente
+  - **ZIP**: Solo extraer (más manual, pero flexible)
+
+---
+
+## ⚙️ Paso 3: Instalación
+
+### Opción 1: Usando MSI (instalación automática)
+
+Desde la terminal (CMD), navega a donde descargaste el `.msi` y ejecuta:
+
+```bash
 msiexec.exe /l*v mdbinstall.log  /qb /i mongodb-windows-x86_64-7.0-signed.msi
 ```
 
-Debe tener en cuenta que MongoDB se instalara en el directorio predeterminado `C: \ Archivos de programa \ MongoDB \ Server \ 7.0 \ bin`.
-Para especificar una ubicación de instalación diferente para los ejecutables, agregue el valor InstallLocation. 
+Instala en `C:\Program Files\MongoDB\Server\7.0\bin` por defecto.
 
-```
-msiexec.exe /l*v mdbinstall.log  /qb /i mongodb-windows-x86_64-7.0-signed.msi ^
-            INSTALLLOCATION="C:\MongoDB\Server\7.0\"
-```
+Opcionalmente puedes personalizar la instalación:
 
-Otro detalle a tener en cuenta es que se va a instalar automaticamente MongoDB Compass, en caso de que desee suprimir su instalación debe incluir explícitamente el argumento deber_install_compass = "0".
+- Cambiar ubicación:
 
-```
-msiexec.exe /l*v mdbinstall.log  /qb /i mongodb-windows-x86_64-7.0-signed.msi ^
-            SHOULD_INSTALL_COMPASS="0"
+```bash
+msiexec.exe /l*v mdbinstall.log /qb /i mongodb-windows-x86_64-7.0-signed.msi ^
+  INSTALLLOCATION="C:\MongoDB\Server\7.0\"
 ```
 
-En caso contrario, si se desea descargar componentes específicos, puede especificarlos con el argumento AddLocal utilizando una lista separada por comas que incluye uno o más de los siguientes conjuntos de componentes:
+- Omitir Compass:
 
-Component Set Name | Binaries Included in the Component Set
--- | --
-ServerNoService | mongod.exe
-ServerService | Set up mongod.exe as a Windows service.
-Router | mongos.exe
-MiscellaneousTools | mongodecrypt.exe, mongokerberos.exe, mongoldap.exe
-
-Teniendo eso en cuenta, si quisiera descargar solo el componente mongos.exe lo haria de la siguiente forma:
-
-```
-msiexec.exe /l*v mdbinstall.log  /qb /i mongodb-windows-x86_64-7.0-signed.msi ^
-            ADDLOCAL="ServerService" ^
-            SHOULD_INSTALL_COMPASS="0"
+```bash
+msiexec.exe /qb /i mongodb-windows-x86_64-7.0-signed.msi ^
+  SHOULD_INSTALL_COMPASS="0"
 ```
 
-LISTO! Has instalado correctamente MongoDB, o eso espero.
+- Instalar componentes específicos:
 
-#### 2. ZIP
-Esta instalación es mas facil, solo debes dirigirte a la carpeta donde hayas descargado el archivo hacer click derecho sobre él. Y escoges **Extract All** o **Extraer todo** y eliges la ruta mas cómoda para ti. Se recomienda `C:\MongoDB`
-
-De forma **opcional** puede crear un arhivo de configuración para especificar opciones para MongoDB. Para hacerlo, cree un archivo llamado `MongoD.cfg` en el directorio `\bin\` dentro del directorio donde extrajo los archivos MongoDB (`<Directorio de instalación>\bin\mongod.cfg`). Para obtener más información sobre la creación de un archivo de configuración, consulte el [Archivo de Configuración](https://www.mongodb.com/docs/v7.0/reference/configuration-options/#std-label-conf-file). 
-
-En este archivo puedes configurar donde se van a guardar los datos de forma predeterminada. Por defecto se usa la siguiente ruta `C:\Data\db`, pero si desea cambiarlo puede espeficiarlo en el archivo de configuración.
-
-### Paso 4: Crear tu primera BD
-
-> Debes tener en cuenta que debes abrir tu cmd como administrador
-> Presionas la tecla Windows y buscas cmd y entre las opciones que se despliegan debe salir algo como **Run as Administrator** o **Ejecutar como Administrador**
-En caso de que no te salga esto, puedes dar click derecho sobre la aplicacion y elegir la opcion de **Ejecutar como Administrador**
-
-Ahora si, una vez en su cmd como Administrador, debe ejecutar lo siguiente:
+```bash
+msiexec.exe /qb /i mongodb-windows-x86_64-7.0-signed.msi ^
+  ADDLOCAL="ServerService" ^
+  SHOULD_INSTALL_COMPASS="0"
 ```
-cd C:\
-md "\data\db"
+
+### Opción 2: Usando ZIP (instalación manual)
+
+1. Haz clic derecho sobre el archivo `.zip` y elige **Extract All**.
+2. Extrae en una carpeta como: `C:\MongoDB`
+3. (Opcional) Crea un archivo `mongod.cfg` en `C:\MongoDB\bin\` si deseas configurar rutas personalizadas.  
+   Referencia oficial: [Opciones de configuración](https://www.mongodb.com/docs/v7.0/reference/configuration-options/#std-label-conf-file)
+
+---
+
+## 🗃️ Paso 4: Crear carpeta para base de datos
+
+Desde la terminal:
+
+```bash
+md C:\data\db
 ```
+
+> Esa es la ruta por defecto donde MongoDB guardará los datos. Puedes cambiarla con `--dbpath`.
+
+---
+
+## 🚀 Paso 5: Iniciar el servidor
+
+Ejecuta en la terminal:
+
+```bash
+"C:\MongoDB\bin\mongod.exe" --dbpath="C:\data\db"
+```
+
+Esto levanta el servidor de MongoDB.
+
+---
+
+## ⚠️ Problemas comunes
+
+### Error: `mongod.lock` file in use
+
+```
+Unable to create/open the lock file...
+```
+
+> Solución:
+1. Cierra todas las consolas que estén ejecutando Mongo.
+2. Ve a `C:\data\db` y borra el archivo `mongod.lock`
+3. Reinicia `mongod.exe`
+
+---
+
+## ❌ ¿Dónde está mongo.exe?
+
+Desde la versión 6.0, **`mongo.exe` ya no existe**. Si ves este error:
+
+```
+'bin\mongo.exe' is not recognized...
+```
+
+Es completamente normal.
+
+---
+
+## ✅ Solución oficial: instalar `mongosh`
+
+1. Ve a 👉 [Descargar mongosh](https://www.mongodb.com/try/download/shell)
+2. Elige:
+   - OS: Windows
+   - Tipo: ZIP
+3. Extrae en una carpeta como: `C:\MongoShell`
+4. Para conectarte, ejecuta:
+
+```bash
+C:\MongoShell\bin\mongosh.exe
+```
+
+Si `mongod` está corriendo, se conectará a `localhost:27017` automáticamente.
+
+---
+
+## 🔧 ¿Y las herramientas como `mongoimport`, `mongostat`, etc.?
+
+1. Descárgalas desde:  
+👉 [MongoDB Database Tools](https://www.mongodb.com/try/download/database-tools)
+
+2. Extrae en: `C:\MongoTools`
+3. Desde consola puedes usarlas así:
+
+```bash
+C:\MongoTools\bin\mongostat.exe
+```
+
+⚠️ Si ves este error:
+
+```
+failed to connect to mongodb://localhost/...
+```
+
+Asegúrate de que `mongod.exe` esté ejecutándose antes de usar herramientas.
+
+---
+
+## 🧠 BONUS: GUI alternativa — MongoDB Compass
+
+Si quieres una interfaz gráfica amigable:
+
+- Ya viene con el instalador `.msi` si no lo desactivaste.
+- O puedes descargarlo por separado desde:  
+👉 [MongoDB Compass](https://www.mongodb.com/products/compass)
+
+---
+
+## ✅ Verificación final
+
+Si hiciste todo bien, deberías tener:
+
+- Un servidor Mongo corriendo (`mongod`)
+- Una shell funcionando (`mongosh`)
+- Herramientas disponibles (`mongoimport`, `mongostat`, etc.)
+- Opcional: MongoDB Compass instalado
