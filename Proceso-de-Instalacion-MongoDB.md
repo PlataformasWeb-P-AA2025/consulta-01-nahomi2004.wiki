@@ -17,6 +17,10 @@ Debemos ir a la página oficial de MongoDB. En la parte superior, hacemos clic e
 
 🔗 [MongoDB Community Edition](https://www.mongodb.com/es/products/self-managed/community-edition)
 
+<img src="https://github.com/PlataformasWeb-P-AA2025/consulta-01-nahomi2004/blob/main/imagenes/MongoCommunity.png?raw=true" alt="Ir a la Community Edition" width="800">
+
+<img src="https://github.com/PlataformasWeb-P-AA2025/consulta-01-nahomi2004/blob/main/imagenes/PaginaPrincipal.png?raw=true" alt="Descargar Edicion Community" width="800">
+
 ---
 
 ## 📥 Paso 2: Descargar MongoDB
@@ -27,6 +31,10 @@ Una vez en la página de Community Edition, elegimos:
 - El tipo de paquete:  
   - **MSI**: Instalador automático con asistente
   - **ZIP**: Solo extraer (más manual, pero flexible)
+
+<img src="https://github.com/PlataformasWeb-P-AA2025/consulta-01-nahomi2004/blob/main/imagenes/DescargarMSI.png?raw=true" alt="ZIP" height="300">
+
+<img src="https://github.com/PlataformasWeb-P-AA2025/consulta-01-nahomi2004/blob/main/imagenes/DescargarZip.png?raw=true" alt="MSI" height="300">
 
 ---
 
@@ -70,6 +78,9 @@ msiexec.exe /qb /i mongodb-windows-x86_64-7.0-signed.msi ^
 
 1. Haz clic derecho sobre el archivo `.zip` y elige **Extract All**.
 2. Extrae en una carpeta como: `C:\MongoDB`
+
+<img src="https://github.com/PlataformasWeb-P-AA2025/consulta-01-nahomi2004/blob/main/imagenes/ExtracMongoDB.png?raw=true" alt="Extraer MongoDB" width="800">
+
 3. (Opcional) Crea un archivo `mongod.cfg` en `C:\MongoDB\bin\` si deseas configurar rutas personalizadas.  
    Referencia oficial: [Opciones de configuración](https://www.mongodb.com/docs/v7.0/reference/configuration-options/#std-label-conf-file)
 
@@ -84,6 +95,8 @@ md C:\data\db
 ```
 
 > Esa es la ruta por defecto donde MongoDB guardará los datos. Puedes cambiarla con `--dbpath`.
+
+<img src="https://github.com/PlataformasWeb-P-AA2025/consulta-01-nahomi2004/blob/main/imagenes/CrearDirectorioData.png?raw=true" alt="Crear el directorio Data" width="600">
 
 ---
 
@@ -111,6 +124,8 @@ Unable to create/open the lock file...
 1. Cierra todas las consolas que estén ejecutando Mongo.
 2. Ve a `C:\data\db` y borra el archivo `mongod.lock`
 3. Reinicia `mongod.exe`
+
+<img src="https://github.com/PlataformasWeb-P-AA2025/consulta-01-nahomi2004/blob/main/imagenes/mongoLock.png?raw=true" alt="MongoLock" width="400">
 
 ---
 
