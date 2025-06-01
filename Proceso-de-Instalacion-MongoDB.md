@@ -44,7 +44,7 @@ Una vez en la página de Community Edition, elegimos:
 
 Desde la terminal (CMD), navega a donde descargaste el `.msi` y ejecuta:
 
-```bash
+```console
 msiexec.exe /l*v mdbinstall.log  /qb /i mongodb-windows-x86_64-7.0-signed.msi
 ```
 
@@ -54,21 +54,21 @@ Opcionalmente puedes personalizar la instalación:
 
 - Cambiar ubicación:
 
-```bash
+```console
 msiexec.exe /l*v mdbinstall.log /qb /i mongodb-windows-x86_64-7.0-signed.msi ^
   INSTALLLOCATION="C:\MongoDB\Server\7.0\"
 ```
 
 - Omitir Compass:
 
-```bash
+```console
 msiexec.exe /qb /i mongodb-windows-x86_64-7.0-signed.msi ^
   SHOULD_INSTALL_COMPASS="0"
 ```
 
 - Instalar componentes específicos:
 
-```bash
+```console
 msiexec.exe /qb /i mongodb-windows-x86_64-7.0-signed.msi ^
   ADDLOCAL="ServerService" ^
   SHOULD_INSTALL_COMPASS="0"
@@ -96,7 +96,7 @@ En caso de que no te salga esto, puedes dar click derecho sobre la aplicacion y 
 
 Desde la terminal:
 
-```bash
+```console
 md C:\data\db
 ```
 
@@ -110,7 +110,7 @@ md C:\data\db
 
 Ejecuta en la terminal:
 
-```bash
+```console
 "C:\MongoDB\bin\mongod.exe" --dbpath="C:\data\db"
 ```
 
@@ -122,7 +122,7 @@ Esto levanta el servidor de MongoDB.
 
 ### Error: `mongod.lock` file in use
 
-```
+```console
 Unable to create/open the lock file...
 ```
 
@@ -139,7 +139,7 @@ Unable to create/open the lock file...
 
 Desde la versión 6.0, **`mongo.exe` ya no existe**. Si ves este error:
 
-```
+```console
 'bin\mongo.exe' is not recognized...
 ```
 
@@ -156,7 +156,7 @@ Es completamente normal.
 3. Extrae en una carpeta como: `C:\MongoShell`
 4. Para conectarte, ejecuta:
 
-```bash
+```console
 C:\MongoShell\bin\mongosh.exe
 ```
 
@@ -172,13 +172,13 @@ Si `mongod` está corriendo, se conectará a `localhost:27017` automáticamente.
 2. Extrae en: `C:\MongoTools`
 3. Desde consola puedes usarlas así:
 
-```bash
+```console
 C:\MongoTools\bin\mongostat.exe
 ```
 
 ⚠️ Si ves este error:
 
-```
+```console
 failed to connect to mongodb://localhost/...
 ```
 
@@ -212,6 +212,9 @@ Si hiciste todo bien, deberías tener:
 # 📚 Bibliografía:
 Team, M. D. (s. f.). Install MongoDB Community Edition on Windows. Database Manual v7.0 - MongoDB Docs. 
       https://www.mongodb.com/docs/v7.0/tutorial/install-mongodb-on-windows/
+
 Team, M. D. (s. f.-b). Install mongosh. Mongosh - MongoDB Docs. https://www.mongodb.com/docs/mongodb-shell/install/
+
 Xelu. (s. f.). cmd. Microsoft Learn. https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cmd
+
 Team, M. D. (s. f.-c). The MongoDB Database Tools documentation. Database Tools - MongoDB Docs. https://www.mongodb.com/docs/database-tools/
